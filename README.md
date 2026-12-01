@@ -15,17 +15,47 @@ An unofficial, offline desktop guide to the FIDIC contract suite (https://fidic.
 - **Deadline tracker**: linked to projects, stored locally, with overdue and due-soon alerts and export to calendar (.ics).
 - **Other time limits** and a **Glossary**.
 
-## Run
+## Download and install (Windows)
+The easiest way. No Git or Node.js needed.
+
+1. Open the [latest release](https://github.com/Ljupcho1982/fidic-companion/releases/latest).
+2. Under **Assets**, download `FIDIC-Companion-Setup-1.0.0.exe`.
+3. Run it and follow the installer. The installer is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+4. Start **FIDIC Companion** from the Start menu or the desktop shortcut.
+
+The app installs for your user only, in `%LOCALAPPDATA%\Programs\FIDIC Companion`. To remove it, go to **Settings > Apps > Installed apps**, find **FIDIC Companion** and choose **Uninstall**.
+
+## Run from source
+Use this to run the latest code or to change the app.
+
+**You need:**
+- [Git](https://git-scm.com/downloads), or use the ZIP download below.
+- [Node.js](https://nodejs.org/) 18 or later (the LTS version is fine). npm comes with it.
+
+**1. Get the code.** Clone the repository:
+```
+git clone https://github.com/Ljupcho1982/fidic-companion.git
+cd fidic-companion
+```
+Without Git: on the repository page click **Code > Download ZIP**, extract it, and open a terminal in the extracted `fidic-companion-main` folder.
+
+**2. Install the dependencies.** This downloads Electron, about 100 MB:
 ```
 npm install
+```
+
+**3. Start the app:**
+```
 npm start
 ```
 
-## Build the Windows installer
+To get the latest changes later, run `git pull` and then `npm install` again.
+
+## Build your own installer
 ```
 npm run dist
 ```
-The installer is written to `dist/FIDIC Companion Setup <version>.exe`. It is not code-signed, so Windows SmartScreen may warn on first run.
+The installer is written to `dist/FIDIC Companion Setup <version>.exe`. Run it as in [Download and install](#download-and-install-windows).
 
 ## Notes
 - Data is stored on this computer only. Attached files are copied into the app's data folder (`%APPDATA%/fidic-companion/attachments`); deleting a record deletes its copies, never your originals. Backups exported from Projects do not include attached files.
